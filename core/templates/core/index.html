@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+{% block content %}
+<h2>Welcome to Student Management System</h2>
+{% if user.is_authenticated %}
+<p>Hello, {{ user.username }}!</p>
+{% else %}
+<p>Please <a href="{% url 'core:login' %}">login</a> or <a href="{% url 'core:signup' %}">sign up</a>.</p>
+{% endif %}
+{% endblock %}

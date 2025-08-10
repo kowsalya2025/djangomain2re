@@ -1,0 +1,10 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<h3>Assignments</h3>
+<ul>
+  {% for a in assignments %}
+  <li>{{ a.course.code }} - {{ a.title }} - <a href="{{ a.file.url }}">Download</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

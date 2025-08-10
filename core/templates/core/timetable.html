@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<h3>Timetable</h3>
+<div class="row">
+  {% for i in by_day.keys %}
+  <div class="col-md-3">
+    <h5>{{ i }}</h5>
+    {% for e in by_day.i %}
+      <div>{{ e.course.code }}: {{ e.start_time }} - {{ e.end_time }}</div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

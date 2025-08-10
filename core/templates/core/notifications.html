@@ -1,0 +1,10 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<h3>Notifications</h3>
+<ul class="list-group">
+  {% for n in notes %}
+  <li class="list-group-item">{{ n.message }} <small class="text-muted">{{ n.created_at }}</small></li>
+  {% endfor %}
+</ul>
+{% endblock %}

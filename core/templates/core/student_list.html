@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<h3>Students <a class="btn btn-sm btn-success" href="{% url 'core:student_register' %}">New</a></h3>
+<table class="table">
+  <thead><tr><th>Reg</th><th>Name</th><th>Email</th><th></th></tr></thead>
+  <tbody>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.registration_no }}</td>
+      <td>{{ s.first_name }} {{ s.last_name }}</td>
+      <td>{{ s.email }}</td>
+      <td><a href="{% url 'core:student_detail' s.id %}">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

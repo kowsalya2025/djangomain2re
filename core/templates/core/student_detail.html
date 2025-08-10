@@ -1,0 +1,13 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<h3>{{ student.first_name }} {{ student.last_name }}</h3>
+<img src="{{ student.profile_pic.url }}" style="max-width:150px;" alt="profile">
+<h4>Enrollments</h4>
+<ul>
+  {% for e in enrollments %}
+  <li>{{ e.course.code }} - {{ e.course.title }}</li>
+  {% endfor %}
+</ul>
+<a href="{% url 'core:enroll_student' student.id %}" class="btn btn-sm btn-primary">Enroll</a>
+{% endblock %}
